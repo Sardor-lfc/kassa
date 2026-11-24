@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: kassa-postgres
+    environment:
+      POSTGRES_DB: kassa
+      POSTGRES_USER: kassa
+      POSTGRES_PASSWORD: kassa
+    ports:
+      - "5432:5432"
+    volumes:
+      - kassa-pgdata:/var/lib/postgresql/data
+
+volumes:
+  kassa-pgdata:
